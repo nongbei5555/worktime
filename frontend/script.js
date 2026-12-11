@@ -50,9 +50,6 @@
   const summaryIncome = $('summaryIncome');
   const summaryBreakdown = $('summaryBreakdown');
 
-  const summaryMonthSel = $('summaryMonthSel');
-  const summaryYearSel = $('summaryYearSel');
-
   const shiftNotify = $('shiftNotify');
   const shiftLead = $('shiftLead');
 
@@ -86,6 +83,7 @@
 
   let summaryYear = new Date().getFullYear();
   let summaryMonthIdx = new Date().getMonth();
+  let activeView = 'calendar';
 
   let types = loadTypes();
   let activeTypeId = types[0] ? types[0].id : null;
@@ -444,6 +442,10 @@
 
     summaryMonth.textContent =
       THAI_MONTHS[month] + ' ' + (year + 543);
+    if (activeView === 'summary') {
+      monthLabel.textContent =
+        THAI_MONTHS[month] + ' ' + (year + 543);
+    }
 
     let totalHours = 0;
     let totalIncome = 0;
@@ -499,35 +501,6 @@
         </div>
       </div>
     `).join('');
-  }
-
-  function initSummaryPicker() {
-    summaryMonthSel.innerHTML = THAI_MONTHS
-      .map((month, index) =>
-        '<option value="' + index + '">' + month + '</option>'
-      ).join('');
-
-    const currentYear = new Date().getFullYear();
-    let options = '';
-
-    for (let year = currentYear - 5; year <= currentYear + 2; year++) {
-      options += '<option value="' + year + '">' +
-        (year + 543) + '</option>';
-    }
-
-    summaryYearSel.innerHTML = options;
-    summaryMonthSel.value = String(summaryMonthIdx);
-    summaryYearSel.value = String(summaryYear);
-
-    summaryMonthSel.addEventListener('change', () => {
-      summaryMonthIdx = Number(summaryMonthSel.value);
-      renderSummary();
-    });
-
-    summaryYearSel.addEventListener('change', () => {
-      summaryYear = Number(summaryYearSel.value);
-      renderSummary();
-    });
   }
 
   function render() {
@@ -993,16 +966,44 @@
   });
 
   $('prevMonth').addEventListener('click', () => {
+    if (activeView === 'summary') {
+      summaryMonthIdx--;
+      if (summaryMonthIdx < 0) {
+        summaryMonthIdx = 11;
+        summaryYear--;
+      }
+      renderSummary();
+      return;
+    }
+
     viewDate.setMonth(viewDate.getMonth() - 1);
     render();
   });
 
   $('nextMonth').addEventListener('click', () => {
+    if (activeView === 'summary') {
+      summaryMonthIdx++;
+      if (summaryMonthIdx > 11) {
+        summaryMonthIdx = 0;
+        summaryYear++;
+      }
+      renderSummary();
+      return;
+    }
+
     viewDate.setMonth(viewDate.getMonth() + 1);
     render();
   });
 
   $('gotoToday').addEventListener('click', () => {
+    if (activeView === 'summary') {
+      const today = new Date();
+      summaryYear = today.getFullYear();
+      summaryMonthIdx = today.getMonth();
+      renderSummary();
+      return;
+    }
+
     viewDate = new Date();
     viewDate.setDate(1);
     render();
@@ -1398,6 +1399,7 @@
   }
 
   function showView(view) {
+    activeView = view;
     $('viewCalendar').hidden = view !== 'calendar';
     $('viewSummary').hidden = view !== 'summary';
 
@@ -1416,6 +1418,11 @@
 
     if (view === 'summary') {
       renderSummary();
+    } else {
+      const year = viewDate.getFullYear();
+      const month = viewDate.getMonth();
+      monthLabel.textContent =
+        THAI_MONTHS[month] + ' ' + (year + 543);
     }
   }
 
@@ -1678,7 +1685,6 @@
 
   loadShifts();
   loadEvents();
-  initSummaryPicker();
 
   renderLegend();
   render();

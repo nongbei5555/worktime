@@ -305,7 +305,7 @@ body{
 @media (max-width:680px){
 
   body{
-    padding:22px 5px 10px;
+    padding:10px 5px 10px;
     overflow-x:hidden;
   }
 
@@ -732,8 +732,8 @@ body{
   }
 
   .summary-stats{
-    grid-template-columns:1fr;
-    gap:7px;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:px;
   }
 
   .summary-stat{
@@ -1079,7 +1079,7 @@ input[type="time"] {
     gap: 6px;
     width: 100%;
     min-width: 0;
-    margin-bottom: 8px;
+    margin-bottom: 12px;
     box-sizing: border-box;
   }
 
@@ -1093,14 +1093,14 @@ input[type="time"] {
     margin: 0;
   }
 
-  .toolbar-row .tab {
+  .toolbar-row .tabs {
+    display: flex;
     flex: 0 0 auto;
-    width: auto;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 6px;
     min-width: 0;
-    height: 28px;
-    padding: 0 9px;
-    font-size: 11px;
-    white-space: nowrap;
+    margin: 0;
   }
 
   .toolbar-row .nav {
@@ -1136,6 +1136,20 @@ input[type="time"] {
     padding: 0 6px;
     font-size: 10px;
     white-space: nowrap;
+  }
+  .toolbar-row .nav {
+    transform: translateY(5px);
+    gap: 4px;
+  }
+
+  .toolbar-row .nav button {
+    height: 30px;
+    border-radius: 9px;
+  }
+
+  .toolbar-row .month-label {
+    font-size: 11px;
+    letter-spacing: -0.2px;
   }
 }
 
