@@ -1,6 +1,6 @@
 :root{
-  --board-1:#3c6265;
-  --board-2:#608b78;
+  --board-1:hsl(184, 21%, 43%);
+  --board-2:#61977f;
   --paper:#f6f1e4;
   --paper-edge:#e6ddc4;
   --ink:#24291f;
@@ -1472,4 +1472,14 @@ input[type="time"] {
     border-radius: 8px;
   }
 
+}
+.settings-row select {
+  width: 175px;
+  flex-shrink: 0;
+}
+
+.settings-row input[type="number"] {
+  width: 110px;
+  flex: 1;
+  min-width: 0;
 }

@@ -8,6 +8,18 @@
 
   const DEFAULT_TYPES = [];
 
+  const OFF_TYPE_ID = '__personal_off__';
+
+  const OFF_TYPE = {
+    id: OFF_TYPE_ID,
+    label: 'OFF',
+    color: localStorage.getItem('shift-off-color') || '#9aa398'
+  };
+
+  function saveOffColor() {
+    localStorage.setItem('shift-off-color', OFF_TYPE.color);
+  }
+
   const COLOR_PALETTE = [
     '#e2604f', '#1f8a82', '#3e4e92', '#8b72b0',
     '#d9a441', '#4f9e5f', '#c15a9b', '#4f8ec1'
@@ -86,7 +98,7 @@
   let activeView = 'calendar';
 
   let types = loadTypes();
-  let activeTypeId = types[0] ? types[0].id : null;
+  let activeTypeId = OFF_TYPE_ID;
 
   let pendingKey = null;
   let pendingId = null;
@@ -275,6 +287,7 @@
   }
 
   function typeDisplay(id) {
+    if (id === OFF_TYPE_ID) return OFF_TYPE;
     return findType(id) || {
       id,
       label: 'ไม่ระบุ',
@@ -376,6 +389,19 @@
   }
 
   function addShift(key, typeId) {
+    if (typeId === OFF_TYPE_ID) {
+      if (!Array.isArray(shifts[key])) shifts[key] = [];
+
+        shifts[key].push({
+        id: idCounter++,
+        kind: 'off',
+        typeId: OFF_TYPE_ID,
+        notify: false
+      });
+
+      saveShifts();
+      return;
+    }
     const type = findType(typeId);
     if (!type) return;
 
@@ -411,6 +437,13 @@
 
   function renderLegend() {
     legend.innerHTML = '';
+    const offButton = document.createElement('button');
+    offButton.className = 'legend-btn' +
+      (activeTypeId === OFF_TYPE_ID ? ' selected' : '');
+    offButton.dataset.typeId = OFF_TYPE_ID;
+    offButton.style.setProperty('--btn-color', OFF_TYPE.color);
+    offButton.innerHTML = '<i></i>' + OFF_TYPE.label;
+    legend.appendChild(offButton);
 
     types.forEach(type => {
       const button = document.createElement('button');
@@ -455,7 +488,7 @@
       if (!key.startsWith(monthPrefix)) return;
 
       (dayShifts || []).forEach(shift => {
-        if (shift.kind === 'event') return;
+        if (shift.kind === 'event' || shift.kind === 'off') return;
 
         const result = getShiftPay(shift);
         const type = typeDisplay(shift.typeId);
@@ -570,7 +603,9 @@
         const type = typeDisplay(shift.typeId);
         const chip = document.createElement('div');
 
-        chip.className = 'chip';
+        chip.className = 'chip'+
+          (shift.kind === 'off' ? ' off-chip' : '');
+
         chip.style.setProperty('--chip-color', type.color);
         chip.innerHTML =
           '<span class="n">' + escapeHtml(type.label) + '</span>';
@@ -660,6 +695,7 @@
       mode === 'case' ? 'flex' : 'none';
   }
 
+
   function openDeleteModal(key, id) {
     pendingKey = key;
     pendingId = id;
@@ -669,35 +705,63 @@
 
     const date = new Date(key + 'T00:00:00');
     const type = typeDisplay(shift.typeId);
-    const result = getShiftPay(shift);
+    const isOff = shift.kind === 'off';
 
     modalDate.textContent =
       date.getDate() + ' ' +
       THAI_MONTHS[date.getMonth()] + ' ' +
       (date.getFullYear() + 543);
 
-    shiftDetails.innerHTML = `
-      <div><span>ประเภทเวร</span><strong>${escapeHtml(type.label)}</strong></div>
-      <div><span>เวลา</span><strong>${escapeHtml(shift.start)} – ${escapeHtml(shift.end)}</strong></div>
-      <div><span>ชั่วโมงทำงาน</span><strong>${money(result.hours)} ชั่วโมง</strong></div>
-      <div><span>อัตรา</span><strong>${money(result.rate)} ${escapeHtml(getPayModeText(result.mode))}</strong></div>
-    `;
+    if (isOff) {
+      shiftDetails.innerHTML = `
+        <div>
+          <span>ประเภท</span>
+          <strong>${escapeHtml(OFF_TYPE.label)}</strong>
+        </div>
+      `;
 
-    shiftCaseCount.value = Math.max(
-      1,
-      Number(shift.caseCount) || 1
-    );
+      caseCountField.style.display = 'none';
+      shiftIncomeOverride.closest('.field-row').style.display = 'none';
+      shiftNotify.closest('.check-row').style.display = 'none';
+      shiftLead.closest('.field-row').style.display = 'none';
+      shiftPayPreview.style.display = 'none';
+      btnSaveShift.style.display = 'none';
+      btnDelete.textContent = 'ลบวันหยุด';
+    }  else {
+      const result = getShiftPay(shift);
 
-    shiftIncomeOverride.value =
-      shift.incomeOverride !== null &&
-      shift.incomeOverride !== undefined
-        ? shift.incomeOverride
-        : '';
+      shiftDetails.innerHTML = `
+        <div><span>ประเภทเวร</span><strong>${escapeHtml(type.label)}</strong></div>
+        <div><span>เวลา</span><strong>${escapeHtml(shift.start)} – ${escapeHtml(shift.end)}</strong></div>
+        <div><span>ชั่วโมงทำงาน</span><strong>${money(result.hours)} ชั่วโมง</strong></div>
+        <div><span>อัตรา</span><strong>${money(result.rate)} ${escapeHtml(getPayModeText(result.mode))}</strong></div>
+      `;
 
-    shiftNotify.checked = shift.notify === true;
-    shiftLead.value = String(shift.leadMinutes || 30);
+      caseCountField.style.display = '';
+      shiftIncomeOverride.closest('.field-row').style.display = '';
+      shiftNotify.closest('.check-row').style.display = '';
+      shiftLead.closest('.field-row').style.display = '';
+      shiftPayPreview.style.display = '';
+      btnSaveShift.style.display = '';
+      btnDelete.textContent = 'ลบเวร';
 
-    updateShiftPayPreview();
+      shiftCaseCount.value = Math.max(
+        1,
+        Number(shift.caseCount) || 1
+      );
+
+      shiftIncomeOverride.value =
+        shift.incomeOverride !== null &&
+        shift.incomeOverride !== undefined
+          ? shift.incomeOverride
+          : '';
+
+      shiftNotify.checked = shift.notify === true;
+      shiftLead.value = String(shift.leadMinutes || 30);
+
+      updateShiftPayPreview();
+    }
+
     overlay.classList.add('show');
   }
 
@@ -719,6 +783,7 @@
   btnSaveShift.addEventListener('click', () => {
     const shift = getPendingShift();
     if (!shift) return;
+    if (shift.kind === 'off') return;
 
     shift.caseCount = Math.max(
       1,
@@ -766,6 +831,23 @@
 
   function renderSettingsList() {
     settingsList.innerHTML = '';
+      // ตั้งค่าสีวันหยุด OFF
+    const offRow = document.createElement('div');
+    offRow.className = 'settings-row';
+    const offLabel = document.createElement('span');
+    offLabel.textContent = 'OFF';
+    const offColorInput = document.createElement('input');
+    offColorInput.type = 'color';
+    offColorInput.value = OFF_TYPE.color;
+    offColorInput.addEventListener('input', () => {
+      OFF_TYPE.color = offColorInput.value;
+      saveOffColor();
+      renderLegend();
+      render();
+    });
+    offRow.appendChild(offLabel);
+    offRow.appendChild(offColorInput);
+    settingsList.appendChild(offRow);
 
     types.forEach(type => {
       const row = document.createElement('div');
@@ -1054,7 +1136,7 @@
       : null;
 
     evHeading.textContent =
-      eventItem ? 'แก้ไขนัดหมาย' : 'เพิ่มนัดหมาย';
+      eventItem ? 'แก้ไขนัดหมาย' : 'จะไปไหนน้ออ';
 
     evTitle.value = eventItem ? eventItem.title : '';
     evDate.value = eventItem ? key : fmtKey(new Date());
@@ -1109,7 +1191,7 @@
     const title = evTitle.value.trim();
 
     if (!title) {
-      evError.textContent = 'กรุณากรอกชื่อกิจกรรม';
+      evError.textContent = 'ลืมใส่ชื่อ ใส่ชื่อก่อน';
       return;
     }
 
@@ -1317,7 +1399,7 @@
 
     Object.entries(shifts).forEach(([key, arr]) => {
       (arr || []).forEach(shift => {
-        if (shift.notify && shift.kind !== 'event') {
+        if (shift.notify && shift.kind !== 'event' && shift.kind !== 'off') {
           items.push({
             id: 'w' + shift.id,
             title: typeDisplay(shift.typeId).label,
