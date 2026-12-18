@@ -184,7 +184,7 @@ body{
 .settings-list{
   display:flex;flex-direction:column;
   overflow-y:auto;max-height:46vh;
-  padding-right:2px;
+  padding-right:26px;
 }
 .settings-row{
   display:flex;align-items:center;gap:8px;flex-wrap:wrap;
@@ -198,7 +198,7 @@ body{
 .settings-row input[type=text]{
   flex:1;min-width:100px;border:1px solid var(--paper-edge);
   border-radius:6px;padding:6px 8px;font-family:'Sarabun',sans-serif;
-  font-size:13px;background:#fffdf7;color:var(--ink);
+  font-size:13px;background:#fffdf7;color:var(--ink); 
 }
 .settings-row .time-group{display:flex;align-items:center;gap:4px;}
 .settings-row input[type=time]{
@@ -221,6 +221,7 @@ body{
   font-family:'Sarabun',sans-serif;font-weight:600;font-size:13.5px;
   cursor:pointer;
 }
+
 .btn-add-type:hover{background:#e3d9bd;}
 
 /* ===== ปรับขนาดและการยืดของปฏิทินเท่านั้น ===== */
@@ -1207,4 +1208,268 @@ input[type="time"] {
   .chip .n {
     font-size: 7px;
   }
+}
+/* จัดแถวตั้งค่าเวร */
+.settings-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+/* สีเวร */
+.settings-row input[type="color"] {
+  order: 0;
+  flex: 0 0 28px;
+}
+
+/* ชื่อเวร */
+.settings-row input[type="text"] {
+  order: 1;
+  flex: 1 1 120px;
+  min-width: 0;
+}
+
+/* กากบาทย้ายมาต่อท้ายชื่อ */
+.settings-row .del-type-btn {
+  order: 2;
+  flex: 0 0 24px;
+  margin: 0;
+  padding: 2px;
+}
+
+/* เวลา */
+.settings-row .time-group {
+  order: 3;
+  flex: 0 0 auto;
+}
+
+/* ค่าตอบแทน */
+.settings-row .pay-group {
+  order: 4;
+  flex: 1 1 100%;
+  margin-left: 34px;
+}
+/* ซ่อน scrollbar แต่ยังเลื่อนรายการได้ */
+.settings-list {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.settings-list::-webkit-scrollbar {
+  display: none;
+}
+
+/* จัดชื่อเวร เวลา และค่าตอบแทนให้แนวซ้ายตรงกัน */
+.settings-row {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) 18px;
+  column-gap: 6px;
+  row-gap: 6px;
+  align-items: center;
+}
+
+/* สีเวร */
+.settings-row input[type="color"] {
+  grid-column: 1;
+  grid-row: 1;
+  width: 24px;
+  height: 24px;
+}
+
+/* ชื่อเวร */
+.settings-row input[type="text"] {
+  grid-column: 2;
+  grid-row: 1;
+  width: 100%;
+  min-width: 0;
+}
+
+/* กากบาท */
+.settings-row .del-type-btn {
+  grid-column: 3;
+  grid-row: 1;
+  font-size: 24px; /* ขนาดกากบาท */
+  width: 30px;     /* พื้นที่ปุ่ม */
+  height: 30px;
+}
+
+
+/* กลุ่มเวลา */
+.settings-row .time-group {
+  grid-column: 2 / 4;
+  grid-row: 2;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* กลุ่มค่าตอบแทน */
+.settings-row .pay-group {
+  grid-column: 2 / 4;
+  grid-row: 3;
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+
+/* ให้ช่องเวลาแบ่งพื้นที่เท่ากัน */
+.settings-row .time-group input[type="time"] {
+  width: 50%;
+  min-width: 0;
+  flex: 1;
+}
+
+/* ช่องรายได้ */
+.settings-row .pay-group select {
+  flex: 1;
+  min-width: 0;
+}
+
+.settings-row .pay-group input[type="number"] {
+  width: 80px;
+  flex-shrink: 0;
+}
+
+
+/* =========================================
+   RESPONSIVE TOOLBAR
+   Desktop + Laptop + iPad: แถวเดียวกัน
+   Mobile: กลับไปใช้รูปแบบเดิม
+   ========================================= */
+
+/* คอมพิวเตอร์ / โน้ตบุ๊ก / iPad */
+@media (min-width: 681px) {
+
+  .toolbar-row {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+    margin-bottom: 12px;
+  }
+
+  /* ปุ่มปฏิทิน / สรุป อยู่ซ้าย */
+  .toolbar-row .tabs {
+    display: flex;
+    flex: 0 0 auto;
+    flex-wrap: nowrap;
+    align-items: center;
+    margin: 0;
+  }
+
+  /* ชุดเลือกเดือนอยู่ขวา */
+  .toolbar-row .nav {
+    display: flex;
+    flex: 0 0 auto;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+    min-width: 0;
+    margin-left: auto;
+    transform: none;
+  }
+
+  .toolbar-row .nav button {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  .toolbar-row .month-label {
+    flex: 0 0 auto;
+    min-width: 150px;
+    white-space: nowrap;
+    text-align: center;
+  }
+}
+
+/* มือถือ: คืนค่าการจัดวางแบบเดิม */
+@media (max-width: 680px) {
+
+  .toolbar-row {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+    width: 100%;
+    margin-bottom: 8px;
+  }
+
+  .toolbar-row .tabs {
+    display: flex;
+    flex: 0 0 auto;
+    flex-wrap: nowrap;
+    gap: 4px;
+    margin: 0;
+  }
+
+  .toolbar-row .nav {
+    display: flex;
+    flex: 0 1 auto;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 3px;
+    min-width: 0;
+    margin: 0;
+    transform: none;
+  }
+
+  .toolbar-row .nav button {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  .toolbar-row .month-label {
+    min-width: 0;
+    flex: 0 1 auto;
+    font-size: 11px;
+    letter-spacing: -.2px;
+    white-space: nowrap;
+  }
+}
+
+.off-settings-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.off-settings-label {
+  font-weight: 700;
+  color: var(--ink, #3c6265);
+}
+
+.off-settings-lock {
+  margin-left: auto;
+  font-size: 12px;
+  opacity: 0.65;
+}
+/* ===== ปรับขนาดปุ่ม ปฏิทิน / สรุป ===== */
+
+/* คอมพิวเตอร์ / iPad / มือถือแนวนอน */
+@media (min-width: 681px), (max-width: 680px) and (orientation: landscape) {
+
+  .tabs {
+    gap: 8px;
+  }
+
+  .tabs .tab {
+    flex: 0 0 112px;
+    width: 112px;
+    max-width: none;
+    height: 34px;
+    padding: 0 12px;
+    font-size: 14px;
+    border-radius: 8px;
+  }
+
 }
