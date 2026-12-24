@@ -4,7 +4,192 @@
       <h1>ตารางลงเวลางาน</h1>
       <p>อย่าลืมเปย์น้องเยอะๆนะ</p>
     </div>
+    <button type="button" class="auth-open-btn" id="btnOpenAuth">เข้าสู่ระบบ</button>
   </header>
+
+  <!-- ===== ระบบบัญชี WorkTime ===== -->
+  <div class="overlay auth-overlay" id="authOverlay" aria-hidden="true">
+    <section class="modal auth-modal" role="dialog" aria-modal="true"
+      aria-label="บัญชี WorkTime">
+
+      <button type="button" class="auth-close" data-auth-close
+        aria-label="ปิด">×</button>
+
+      <!-- หน้าเข้าสู่ระบบ -->
+      <section class="auth-screen" data-auth-screen="login">
+        <h2>เข้าสู่ระบบ</h2>
+        <p class="auth-description">ยินดีต้อนรับกลับสู่ WorkTime</p>
+
+        <form class="auth-form" data-auth-form data-auth-action="login">
+          <label>
+            อีเมล / เบอร์โทรศัพท์
+            <input type="text" name="identifier"
+              placeholder="กรอกอีเมลหรือเบอร์โทรศัพท์"
+              autocomplete="username" required>
+          </label>
+
+          <label>
+            รหัสผ่าน
+            <input type="password" name="password"
+              placeholder="กรอกรหัสผ่าน"
+              autocomplete="current-password" required>
+          </label>
+
+          <button type="submit" class="auth-primary">เข้าสู่ระบบ</button>
+          <p class="auth-feedback" data-auth-feedback hidden></p>
+        </form>
+
+        <div class="auth-divider"><span>หรือเข้าสู่ระบบด้วย</span></div>
+        <div class="auth-social-row" aria-label="เข้าสู่ระบบผ่านแอปอื่น">
+          <button type="button" class="auth-social auth-social-google" data-auth-provider="google">
+            <span class="auth-social-icon" aria-hidden="true">G</span><span>Google</span>
+          </button>
+          <button type="button" class="auth-social auth-social-line" data-auth-provider="line">
+            <span class="auth-social-icon" aria-hidden="true">LINE</span><span>LINE</span>
+          </button>
+          <button type="button" class="auth-social auth-social-facebook" data-auth-provider="facebook">
+            <span class="auth-social-icon" aria-hidden="true">f</span><span>Facebook</span>
+          </button>
+        </div>
+
+        <div class="auth-divider"><span>ยังไม่มีบัญชี?</span></div>
+
+        <button type="button" class="auth-secondary" data-auth-go="signup">
+          สร้างบัญชี
+        </button>
+      </section>
+
+      <!-- หน้าเลือกวิธีสร้างบัญชี -->
+      <section class="auth-screen" data-auth-screen="signup" hidden>
+        <button type="button" class="auth-back" data-auth-go="login">
+          ‹ กลับเข้าสู่ระบบ
+        </button>
+
+        <h2>สร้างบัญชี</h2>
+        <p class="auth-description">เลือกช่องทางที่ต้องการใช้สมัครสมาชิก</p>
+
+        <div class="auth-methods">
+          <button type="button" class="auth-method" data-auth-go="signup-email">
+            <span>✉</span>
+            <span>สมัครด้วยอีเมล</span>
+            <span class="auth-arrow">›</span>
+          </button>
+
+          <button type="button" class="auth-method" data-auth-go="signup-phone">
+            <span>▯</span>
+            <span>สมัครด้วยเบอร์โทรศัพท์</span>
+            <span class="auth-arrow">›</span>
+          </button>
+        </div>
+
+        <div class="auth-divider"><span>หรือสมัครด้วย</span></div>
+        <div class="auth-social-row" aria-label="สมัครสมาชิกผ่านแอปอื่น">
+          <button type="button" class="auth-social auth-social-google" data-auth-provider="google">
+            <span class="auth-social-icon" aria-hidden="true">G</span><span>Google</span>
+          </button>
+          <button type="button" class="auth-social auth-social-line" data-auth-provider="line">
+            <span class="auth-social-icon" aria-hidden="true">LINE</span><span>LINE</span>
+          </button>
+          <button type="button" class="auth-social auth-social-facebook" data-auth-provider="facebook">
+            <span class="auth-social-icon" aria-hidden="true">f</span><span>Facebook</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- สมัครด้วยอีเมล: กรอกอีเมลและรหัสผ่านในหน้าเดียว -->
+      <section class="auth-screen" data-auth-screen="signup-email" hidden>
+        <button type="button" class="auth-back" data-auth-go="signup">
+          ‹ กลับเลือกช่องทาง
+        </button>
+
+        <h2>สมัครด้วยอีเมล</h2>
+        <p class="auth-description">กรอกข้อมูลเพื่อสร้างบัญชี WorkTime</p>
+
+        <form class="auth-form" data-auth-form data-auth-action="register">
+          <label>
+            อีเมล
+            <input type="email" name="email"
+              placeholder="example@email.com"
+              autocomplete="email" required>
+          </label>
+
+          <label>
+            รหัสผ่าน
+            <input type="password" name="password" data-password
+              minlength="8" autocomplete="new-password"
+              placeholder="อย่างน้อย 8 ตัวอักษร" required>
+          </label>
+
+          <label>
+            ยืนยันรหัสผ่าน
+            <input type="password" name="confirmPassword"
+              data-confirm-password minlength="8"
+              autocomplete="new-password"
+              placeholder="กรอกรหัสผ่านอีกครั้ง" required>
+          </label>
+
+          <button type="submit" class="auth-primary">สร้างบัญชี</button>
+          <p class="auth-feedback" data-auth-feedback hidden></p>
+        </form>
+      </section>
+
+      <!-- สมัครด้วยเบอร์โทรศัพท์: กรอกเบอร์และรหัสผ่านในหน้าเดียว -->
+      <section class="auth-screen" data-auth-screen="signup-phone" hidden>
+        <button type="button" class="auth-back" data-auth-go="signup">
+          ‹ กลับเลือกช่องทาง
+        </button>
+
+        <h2>สมัครด้วยเบอร์โทรศัพท์</h2>
+        <p class="auth-description">กรอกข้อมูลเพื่อสร้างบัญชี WorkTime</p>
+
+        <form class="auth-form" data-auth-form data-auth-action="register">
+          <label>
+            เบอร์โทรศัพท์
+            <input type="tel" name="phone" inputmode="tel"
+              autocomplete="tel" minlength="9" maxlength="16"
+              placeholder="08XXXXXXXX" required>
+          </label>
+
+          <label>
+            รหัสผ่าน
+            <input type="password" name="password" data-password
+              minlength="8" autocomplete="new-password"
+              placeholder="อย่างน้อย 8 ตัวอักษร" required>
+          </label>
+
+          <label>
+            ยืนยันรหัสผ่าน
+            <input type="password" name="confirmPassword"
+              data-confirm-password minlength="8"
+              autocomplete="new-password"
+              placeholder="กรอกรหัสผ่านอีกครั้ง" required>
+          </label>
+
+          <button type="submit" class="auth-primary">สร้างบัญชี</button>
+          <p class="auth-feedback" data-auth-feedback hidden></p>
+        </form>
+      </section>
+
+      <!-- ยืนยันออกจากระบบ -->
+      <section class="auth-screen" data-auth-screen="logout-confirm" hidden>
+        <div class="auth-success-content">
+          <h2>ยืนยันออกจากระบบ</h2>
+          <p class="auth-description">คุณกำลังเข้าสู่ระบบด้วยบัญชีนี้</p>
+          <div class="auth-account-card">
+            <span class="auth-account-label">บัญชี WorkTime</span>
+            <strong id="authCurrentAccount">-</strong>
+          </div>
+          <p class="auth-logout-question">คุณต้องการออกจากระบบใช่หรือไม่?</p>
+          <div class="auth-confirm-actions">
+            <button type="button" class="auth-secondary" data-auth-close>ยกเลิก</button>
+            <button type="button" class="auth-primary auth-danger" id="btnConfirmLogout">ยืนยันออกจากระบบ</button>
+          </div>
+        </div>
+      </section>
+
+      <p class="auth-footer">WORKTIME · YOUR PERSONAL WORK CALENDAR</p>
+    </section>
+  </div>
 
   <!-- แถบแท็บและตัวควบคุมเดือน ใช้ร่วมกันทั้งปฏิทินและสรุป -->
   <div class="toolbar-row">

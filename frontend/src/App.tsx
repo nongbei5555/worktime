@@ -13,7 +13,10 @@ export default function App() {
     // This compatibility bridge keeps the original UI and localStorage behavior
     // intact while the code is migrated to React components in later steps.
     void import('./legacy/legacy.js');
+    void import('./legacy/auth.js');
   }, []);
 
   return <main dangerouslySetInnerHTML={{ __html: getBodyMarkup() }} />;
 }
+
+export {};
